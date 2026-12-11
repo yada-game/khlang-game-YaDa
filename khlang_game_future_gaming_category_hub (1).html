@@ -1,0 +1,3070 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khlang-Game — Future Gaming & Category Hub</title>
+  <!-- โหลดฟอนต์ Inter และ Noto Sans Thai เพื่อความสวยงามคมชัดทั้งภาษาไทยและอังกฤษ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            lavenderBg: '#E6E1FF',
+            lavenderSoft: '#EFEBFF',
+            cosmicStart: '#1D0946',
+            cosmicMid: '#37137D',
+            cosmicEnd: '#5B21B6',
+            electricViolet: '#6D28D9',
+            neonViolet: '#7C3AED',
+          },
+          boxShadow: {
+            card: '0 8px 24px -6px rgba(45, 20, 95, 0.08)',
+            cardHover: '0 16px 32px -8px rgba(76, 29, 149, 0.16)',
+            hero: '0 22px 45px -12px rgba(29, 9, 70, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ตั้งค่าพื้นหลังโทนพาสเทลลาเวนเดอร์นุ่มนวลและป้องกันการเลื่อนแนวนอน */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #E6E1FF;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(167, 139, 250, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, #ECE8FF 0%, #E3DDFF 55%, #ECE7FF 100%);
+      color: #18122B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* พื้นหลังแบนเนอร์ Cosmic Purple พร้อมตารางกริดไซไฟ */
+    .cosmic-banner {
+      background-color: #1D0946;
+      background-image:
+        linear-gradient(to right, rgba(196, 181, 253, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(196, 181, 253, 0.09) 1px, transparent 1px),
+        linear-gradient(125deg, #170838 0%, #301070 52%, #581CB2 100%);
+      background-size: 34px 34px, 34px 34px, cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* การ์ดเกมด้านบนที่เป็นแบนเนอร์ย่อยโทนม่วงเข้ม */
+    .game-card-banner {
+      background-color: #210A52;
+      background-image:
+        linear-gradient(to right, rgba(216, 180, 254, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(216, 180, 254, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #210A52 0%, #3C148A 58%, #5820B8 100%);
+      background-size: 26px 26px, 26px 26px, cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* แอนิเมชันลอยตัวของดาวเสาร์และวงแหวนไซไฟ (60fps GPU-accelerated) */
+    @keyframes saturnFloat {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+      }
+      50% {
+        transform: translate3d(0, -7px, 0) rotate(1.5deg);
+      }
+    }
+
+    @keyframes saturnRingPulse {
+      0%, 100% {
+        opacity: 0.78;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes saturnOrbitSpin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes saturnWaveBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.15);
+        opacity: 0;
+      }
+    }
+
+    /* ไฮไลต์ส่วนที่ถูกเลือกจากแถบเมนูด้านบน */
+    @keyframes sectionHighlightPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45);
+      }
+      60% {
+        box-shadow: 0 0 0 10px rgba(124, 58, 237, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+      }
+    }
+
+    .section-pulse {
+      border-radius: 24px;
+      animation: sectionHighlightPulse 1.15s ease-out;
+    }
+
+    .saturn-widget {
+      will-change: transform;
+      animation: saturnFloat 5.2s ease-in-out infinite;
+    }
+
+    .saturn-ring-glow {
+      transform-origin: center;
+      animation: saturnRingPulse 3.6s ease-in-out infinite;
+    }
+
+    .saturn-orbit-spinner {
+      transform-origin: 90px 58px;
+      animation: saturnOrbitSpin 14s linear infinite;
+    }
+
+    .saturn-click-wave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      border: 2px solid rgba(103, 232, 249, 0.85);
+      box-shadow: 0 0 18px rgba(167, 139, 250, 0.65);
+      pointer-events: none;
+      animation: saturnWaveBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* สไตล์ scrollbar ที่นุ่มนวล */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6E1FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B9ACF2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8B6DF6;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-600 selection:text-white">
+  <!-- แถบนำทางด้านบน (Top Navigation Bar) -->
+  <header id="topHeader" class="w-full pt-5 pb-3 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <!-- โลโก้และชื่อแบรนด์ฝั่งซ้าย -->
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <a
+          href="#topHeader"
+          id="brandLogoLink"
+          class="flex items-center gap-3 group focus:outline-none rounded-2xl pr-1"
+          title="กลับไปหน้าแรก Khlang-Game"
+        >
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#6D28D9] via-[#5B21B6] to-[#3B0764] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- ไอคอนโลโก้ทรงหกเหลี่ยมล้ำสมัย -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" />
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M12 5.5V8.8M12 15.2V18.5M6.4 8.8L9.2 10.4M14.8 13.6L17.6 15.2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight text-[#171126]">Khlang-Game</span>
+              <svg class="w-3.5 h-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="15 3 21 3 21 9" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="10" y1="14" x2="21" y2="3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p class="text-[11px] font-semibold tracking-[0.14em] text-[#6E6587] uppercase">
+              FUTURE GAMING &amp; CATEGORY HUB
+            </p>
+          </div>
+        </a>
+
+        <!-- ป้ายสถานะ Real-time Live -->
+        <span
+          id="realtimeStatusBadge"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100/90 text-amber-800 border border-amber-200/80 shadow-2xs transition-colors"
+          title="กำลังเชื่อมต่อระบบซิงก์ข้อมูลแบบเรียลไทม์..."
+        >
+          <span id="realtimeDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="realtimeBadgeLabel">กำลังเชื่อมต่อ...</span>
+        </span>
+
+        <!-- ปุ่มคัดลอกลิงก์แชร์ -->
+        <button
+          type="button"
+          id="headerCopyShareBtn"
+          title="คัดลอกลิงก์สำหรับแชร์ให้ทุกคนแก้ไขร่วมกันแบบ Real-time"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/90 hover:bg-white text-[#4C1D95] border border-purple-200/90 shadow-2xs transition-all hover:-translate-y-0.5 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span id="headerCopyShareLabel">คัดลอกลิงก์แชร์</span>
+        </button>
+      </div>
+
+      <!-- เมนูนำทางตรงกลางและช่องค้นหาทางขวา -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 w-full lg:w-auto">
+        <nav aria-label="เมนูหลัก" class="flex items-center gap-1 sm:gap-1.5 bg-white/55 backdrop-blur-xs p-1 rounded-full border border-white/70 overflow-x-auto max-w-full">
+          <button
+            type="button"
+            data-nav="home"
+            id="navBtnHome"
+            class="nav-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer"
+          >
+            หน้าแรก
+          </button>
+          <button
+            type="button"
+            data-nav="categories"
+            id="navBtnCategories"
+            class="nav-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+          >
+            หมวดหมู่เกม
+          </button>
+          <button
+            type="button"
+            data-nav="updates"
+            id="navBtnUpdates"
+            class="nav-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+          >
+            อัปเดตเกม
+          </button>
+          <button
+            type="button"
+            data-nav="about"
+            id="navBtnAbout"
+            class="nav-pill whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+          >
+            เกี่ยวกับเรา
+          </button>
+        </nav>
+
+        <!-- ช่องค้นหาชื่อเกม -->
+        <div class="relative w-full sm:w-60">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="ค้นหาชื่อเกม.."
+            aria-label="ค้นหาชื่อเกม"
+            class="w-full pl-9 pr-8 py-2 rounded-full bg-white/95 text-sm text-slate-800 placeholder-slate-400 border border-purple-100 shadow-2xs focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            title="ล้างคำค้นหา"
+            class="hidden absolute inset-y-0 right-2.5 items-center text-slate-400 hover:text-slate-700 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+              <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- เนื้อหาหลักของหน้าเว็บ -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-16 space-y-10">
+    <!-- แบนเนอร์หลัก (Hero Banner) -->
+    <section id="heroSection" class="cosmic-banner cosmic-grid rounded-[28px] sm:rounded-[32px] shadow-hero p-6 sm:p-10 lg:p-12 text-white">
+      <!-- องค์ประกอบกราฟิกทรงหกเหลี่ยมและวงโคจรตกแต่งด้านหลัง -->
+      <div class="pointer-events-none select-none hidden md:block" aria-hidden="true">
+        <svg class="absolute top-5 left-[54%] w-24 h-28 opacity-45" viewBox="0 0 120 140" fill="none">
+          <ellipse cx="60" cy="74" rx="52" ry="14" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 4" />
+          <polygon points="60,14 92,32 92,68 60,86 28,68 28,32" fill="url(#hexGrad1)" stroke="#C4B5FD" stroke-opacity="0.35" />
+          <polygon points="60,54 92,72 92,108 60,126 28,108 28,72" fill="url(#hexGrad2)" stroke="#A78BFA" stroke-opacity="0.25" />
+          <defs>
+            <linearGradient id="hexGrad1" x1="28" y1="14" x2="92" y2="86" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8B5CF6" stop-opacity="0.7" />
+              <stop offset="1" stop-color="#4C1D95" stop-opacity="0.35" />
+            </linearGradient>
+            <linearGradient id="hexGrad2" x1="28" y1="54" x2="92" y2="126" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6D28D9" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#2E1065" stop-opacity="0.25" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <svg class="absolute -top-3 right-10 w-24 h-24 opacity-35" viewBox="0 0 100 100" fill="none">
+          <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" fill="#7C3AED" fill-opacity="0.35" stroke="#C4B5FD" stroke-opacity="0.3" />
+        </svg>
+
+        <svg class="absolute bottom-0 left-[44%] right-0 w-[56%] h-36 opacity-30" viewBox="0 0 600 150" fill="none" preserveAspectRatio="none">
+          <rect x="30" y="75" width="46" height="75" fill="#140633" />
+          <rect x="84" y="48" width="54" height="102" fill="#140633" />
+          <rect x="148" y="88" width="40" height="62" fill="#140633" />
+          <rect x="255" y="65" width="52" height="85" fill="#140633" />
+          <rect x="316" y="36" width="64" height="114" fill="#140633" />
+          <rect x="390" y="70" width="48" height="80" fill="#140633" />
+          <rect x="495" y="55" width="58" height="95" fill="#140633" />
+          <g fill="#A78BFA" fill-opacity="0.35">
+            <rect x="95" y="60" width="6" height="8" rx="1" />
+            <rect x="108" y="60" width="6" height="8" rx="1" />
+            <rect x="95" y="76" width="6" height="8" rx="1" />
+            <rect x="330" y="50" width="7" height="9" rx="1" />
+            <rect x="345" y="50" width="7" height="9" rx="1" />
+            <rect x="360" y="50" width="7" height="9" rx="1" />
+            <rect x="330" y="68" width="7" height="9" rx="1" />
+            <rect x="345" y="68" width="7" height="9" rx="1" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <!-- ข้อความหลักและปุ่มกด -->
+        <div class="max-w-xl space-y-5">
+          <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.04] uppercase drop-shadow-xs">
+            WELCOME TO THE<br />
+            FUTURE<br />
+            OF GAMING
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              id="exploreAllGamesBtn"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white text-sm font-bold shadow-lg shadow-violet-950/50 transition-all hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span>สำรวจเกมทั้งหมด</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            <button
+              type="button"
+              id="heroViewCategoriesBtn"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold border border-white/20 backdrop-blur-xs transition-all cursor-pointer"
+            >
+              <span id="heroCategoryBtnText">ดูหมวดหมู่เกม (1)</span>
+            </button>
+
+            <button
+              type="button"
+              id="heroCopyShareBtn"
+              class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-sm font-bold border border-emerald-400/35 backdrop-blur-xs transition-all cursor-pointer"
+              title="คัดลอกลิงก์เพื่อแชร์ให้เพื่อนเข้ามาช่วยอัปเดตข้อมูลพร้อมกัน"
+            >
+              <svg class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>คัดลอกลิงก์แชร์</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ลูกเล่นดาวเสาร์ไซไฟตรงกลางพื้นที่ว่างของแบนเนอร์ -->
+        <div class="flex items-center justify-center lg:px-2">
+          <button
+            type="button"
+            id="saturnInteractiveBtn"
+            aria-label="ดาวเสาร์ไซไฟ — คลิกเพื่อปล่อยคลื่นพลังงาน"
+            title="คลิกเพื่อปล่อยคลื่นพลังงานจากวงแหวนดาวเสาร์"
+            class="saturn-widget relative group focus:outline-none rounded-full p-2 cursor-pointer select-none"
+          >
+            <span
+              class="pointer-events-none absolute inset-3 rounded-full bg-violet-500/20 blur-xl group-hover:bg-cyan-400/25 transition-colors duration-300"
+              aria-hidden="true"
+            ></span>
+
+            <svg
+              class="relative w-36 h-28 sm:w-44 sm:h-32 overflow-visible drop-shadow-[0_12px_24px_rgba(15,23,42,0.55)]"
+              viewBox="0 0 180 120"
+              fill="none"
+            >
+              <defs>
+                <radialGradient id="saturnBodyGrad" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="#E9D5FF" />
+                  <stop offset="38%" stop-color="#8B5CF6" />
+                  <stop offset="78%" stop-color="#4C1D95" />
+                  <stop offset="100%" stop-color="#1E0B4B" />
+                </radialGradient>
+
+                <linearGradient id="saturnBandGrad" x1="55" y1="54" x2="125" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#C4B5FD" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#3B0764" stop-opacity="0.1" />
+                </linearGradient>
+
+                <linearGradient id="saturnRingFrontGrad" x1="18" y1="78" x2="162" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#67E8F9" />
+                  <stop offset="48%" stop-color="#C4B5FD" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+
+                <linearGradient id="saturnRingBackGrad" x1="26" y1="68" x2="154" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+                  <stop offset="55%" stop-color="#A78BFA" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#7E22CE" stop-opacity="0.45" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="34" cy="28" r="1.6" fill="#E9D5FF" opacity="0.85" />
+              <circle cx="146" cy="24" r="1.8" fill="#67E8F9" opacity="0.8" />
+              <circle cx="152" cy="86" r="1.4" fill="#F0ABFC" opacity="0.75" />
+              <circle cx="28" cy="88" r="1.3" fill="#C4B5FD" opacity="0.7" />
+
+              <g class="saturn-ring-glow">
+                <ellipse
+                  cx="90"
+                  cy="59"
+                  rx="68"
+                  ry="18"
+                  transform="rotate(-17 90 59)"
+                  stroke="url(#saturnRingBackGrad)"
+                  stroke-width="7.5"
+                  fill="none"
+                />
+              </g>
+
+              <g class="saturn-orbit-spinner">
+                <ellipse
+                  cx="90"
+                  cy="58"
+                  rx="75"
+                  ry="22"
+                  transform="rotate(-17 90 58)"
+                  stroke="#67E8F9"
+                  stroke-opacity="0.32"
+                  stroke-width="1"
+                  stroke-dasharray="4 6"
+                  fill="none"
+                />
+                <circle cx="163" cy="37" r="3.2" fill="#67E8F9" />
+                <circle cx="17" cy="79" r="2.6" fill="#E879F9" />
+              </g>
+
+              <circle cx="90" cy="59" r="27" fill="url(#saturnBodyGrad)" />
+
+              <path
+                d="M65 51C75 56 105 56 115 50"
+                stroke="url(#saturnBandGrad)"
+                stroke-width="4.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M64 62C76 67 104 67 116 61"
+                stroke="#E9D5FF"
+                stroke-opacity="0.28"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M109 40A27 27 0 0 1 71 78A29 29 0 0 0 109 40Z"
+                fill="#120530"
+                fill-opacity="0.42"
+              />
+
+              <g class="saturn-ring-glow">
+                <path
+                  d="M24 78C20 69 49 54 88 46C127 38 156 41 157 50C158 58 133 70 98 77"
+                  stroke="url(#saturnRingFrontGrad)"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M33 75C46 66 68 58 92 53C117 48 139 48 149 52"
+                  stroke="#1E0B4B"
+                  stroke-opacity="0.45"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <!-- กล่องสถิติสรุปด้านขวา -->
+        <div class="w-full lg:w-[320px] rounded-2xl bg-[#160736]/80 border border-white/15 backdrop-blur-md p-4 sm:p-5 shadow-xl">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+              <div id="statGamesCount" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">6</div>
+              <div class="text-xs text-purple-200/80 mt-1.5 font-medium">เกมในระบบ</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.05] border border-white/10 p-3.5">
+              <div id="statCategoriesCount" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">1</div>
+              <div class="text-xs text-purple-200/80 mt-1.5 font-medium">หมวดหมู่เกม</div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-2.5 border-t border-white/10 flex items-center justify-between">
+            <span id="heroSyncMiniStatus" class="text-[11px] font-semibold text-emerald-300/90 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>ซิงก์สดพร้อมกันทุกคน</span>
+            </span>
+            <button
+              type="button"
+              id="heroQuickInspectBtn"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-purple-200 hover:text-white transition cursor-pointer"
+            >
+              <span>ดูเลย</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนหมวดหมู่สินค้าและข้อมูลเกม -->
+    <section id="categoriesSection" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-extrabold tracking-[0.14em] text-[#6D28D9] uppercase">
+            GAME CATEGORIES
+          </p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#171126] mt-0.5">
+            หมวดหมู่สินค้าและข้อมูลเกม
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          id="openCategoryManagerBtn"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/90 hover:bg-white text-xs sm:text-sm font-bold text-[#1E1633] border border-purple-200/80 shadow-2xs transition cursor-pointer"
+        >
+          <span>+ เพิ่มหมวดหมู่</span>
+        </button>
+      </div>
+
+      <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- เรนเดอร์ด้วย JavaScript -->
+      </div>
+    </section>
+
+    <!-- ส่วนรายการเกมและการอัปเดตล่าสุด -->
+    <section id="updatesSection" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-extrabold tracking-[0.14em] text-[#6D28D9] uppercase">
+            FEATURED &amp; LATEST UPDATES
+          </p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#171126] mt-0.5">
+            รายการเกมและการอัปเดตล่าสุด
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <select
+              id="sortSelect"
+              aria-label="เรียงลำดับรายการเกม"
+              class="appearance-none bg-white/95 hover:bg-white text-xs sm:text-sm font-semibold text-slate-700 pl-3.5 pr-9 py-2.5 rounded-xl border border-purple-200/80 shadow-2xs focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+            >
+              <option value="featured">เรียงตาม: แนะนำล่าสุด</option>
+              <option value="newest-time">เรียงตาม: เวลาอัปเดตล่าสุด</option>
+              <option value="name-asc">เรียงตาม: ชื่อเกม (ก - ฮ / A - Z)</option>
+              <option value="badge-new">เรียงตาม: เกมใหม่ล่าสุด</option>
+            </select>
+            <span class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+
+          <button
+            type="button"
+            id="openAddGameBtn"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white text-xs sm:text-sm font-bold shadow-md shadow-violet-900/20 transition hover:-translate-y-0.5 cursor-pointer"
+          >
+            <span>+ เพิ่มเกมใหม่</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="filterPillsContainer" class="flex flex-wrap items-center gap-2">
+        <!-- เรนเดอร์ด้วย JavaScript -->
+      </div>
+
+      <div id="activeFilterBanner" class="hidden items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/75 border border-purple-200/80 text-xs sm:text-sm text-slate-700">
+        <span id="activeFilterText">กำลังแสดงผลการกรอง</span>
+        <button
+          type="button"
+          id="resetAllFiltersBtn"
+          class="font-bold text-violet-700 hover:text-violet-900 underline underline-offset-2 cursor-pointer"
+        >
+          รีเซ็ตตัวกรองทั้งหมด
+        </button>
+      </div>
+
+      <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- เรนเดอร์ด้วย JavaScript -->
+      </div>
+
+      <div id="emptyStateBox" class="hidden rounded-3xl bg-white/85 border border-purple-100 p-10 text-center space-y-3 shadow-card">
+        <div class="w-12 h-12 rounded-2xl bg-purple-100 text-violet-700 mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="9" y1="9" x2="9.01" y2="9" stroke-linecap="round" stroke-width="2.5" />
+            <line x1="15" y1="9" x2="15.01" y2="9" stroke-linecap="round" stroke-width="2.5" />
+            <path d="M8.5 15.5c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-800">ไม่พบเกมที่ค้นหา</h3>
+        <p class="text-sm text-slate-500 max-w-md mx-auto">
+          ลองเปลี่ยนคำค้นหา เลือกหมวดหมู่อื่น หรือกดปุ่มเพิ่มเกมใหม่เพื่อบันทึกรายการเกมเข้าระบบ
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-2.5">
+          <button
+            type="button"
+            id="emptyResetBtn"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition cursor-pointer"
+          >
+            ล้างตัวกรอง
+          </button>
+          <button
+            type="button"
+            id="emptyAddGameBtn"
+            class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition cursor-pointer"
+          >
+            + เพิ่มเกมใหม่
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้ายเว็บไซต์ -->
+  <footer class="border-t border-purple-200/70 bg-white/40 backdrop-blur-xs py-6 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex items-center gap-2 font-semibold text-slate-700">
+        <span>Khlang-Game</span>
+        <span>•</span>
+        <span>Future Gaming &amp; Category Hub</span>
+      </div>
+      <div class="text-slate-500">
+        ซิงก์ข้อมูล หมวดหมู่ และเวลาแบบ Real-time ทุกเครื่องอัตโนมัติโดยไม่ต้องล็อกอิน
+      </div>
+    </div>
+  </footer>
+
+  <!-- โมดอล 1: เพิ่มเกมใหม่เข้าระบบ -->
+  <div id="addGameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#240B59] via-[#3B1488] to-[#5B21B6] px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.16em] text-purple-200 uppercase">REAL-TIME CATALOG</p>
+          <h3 class="text-lg font-extrabold">เพิ่มเกมใหม่เข้าระบบ</h3>
+        </div>
+        <button
+          type="button"
+          id="closeAddGameModalBtn"
+          aria-label="ปิดหน้าต่างเพิ่มเกม"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="addGameForm" class="p-6 space-y-4">
+        <div>
+          <label for="gameNameInput" class="block text-xs font-bold text-slate-700 mb-1.5">
+            ชื่อเกม <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="gameNameInput"
+            required
+            placeholder="เช่น Valorant, RoV, Genshin Impact..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="gameCategorySelect" class="block text-xs font-bold text-slate-700">
+                หมวดหมู่เกม <span class="text-rose-500">*</span>
+              </label>
+              <button
+                type="button"
+                id="toggleQuickCategoryBtn"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-violet-700 text-[11px] font-bold transition cursor-pointer"
+              >
+                <span>+ เพิ่มหมวดหมู่</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <select
+                id="gameCategorySelect"
+                class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+              >
+                <!-- ตัวเลือกหมวดหมู่เรนเดอร์ด้วย JS -->
+              </select>
+              <button
+                type="button"
+                id="deleteSelectedCategoryBtn"
+                title="ลบหมวดหมู่ที่เลือกอยู่"
+                aria-label="ลบหมวดหมู่ที่เลือกอยู่"
+                class="shrink-0 w-10 h-[42px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center transition cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M10 11v6M14 11v6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="formLiveTimestampDisplay" class="block text-xs font-bold text-slate-700">
+                เวลาที่อัปเดต / เพิ่มเกม (Real-time)
+              </label>
+              <button
+                type="button"
+                id="syncFormTimestampBtn"
+                title="ซิงค์เวลาปัจจุบันทันที"
+                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-bold transition cursor-pointer"
+              >
+                <span>ซิงค์เวลา</span>
+              </button>
+            </div>
+            <input type="hidden" id="gameUpdatedAtInput" />
+            <div
+              id="formLiveTimestampDisplay"
+              class="w-full px-3 py-2.5 rounded-xl border border-purple-200/90 bg-purple-50/70 text-xs font-bold text-[#3B1488] flex items-center gap-2 min-h-[42px]"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+              <span id="formLiveClockText" class="truncate">กำลังซิงค์เวลาเรียลไทม์...</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="quickCategoryPanel" class="hidden rounded-2xl bg-purple-50/90 border border-purple-200 p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-violet-900">สร้างหมวดหมู่เกมใหม่ทันที</span>
+            <button
+              type="button"
+              id="cancelQuickCategoryBtn"
+              class="text-[11px] font-semibold text-slate-500 hover:text-slate-700 cursor-pointer"
+            >
+              ปิด
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              type="text"
+              id="quickCategoryNameInput"
+              placeholder="ชื่อหมวดหมู่ เช่น บัตร JP, เติม UID"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            />
+            <select
+              id="quickCategoryColorSelect"
+              aria-label="เลือกสีป้ายหมวดหมู่ใหม่"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+            >
+              <option value="rose">สีชมพูโรส</option>
+              <option value="violet">สีม่วงไวโอเล็ต</option>
+              <option value="emerald">สีเขียวมรกต</option>
+              <option value="amber">สีส้มอำพัน</option>
+              <option value="cyan">สีฟ้าไซแอน</option>
+            </select>
+          </div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              id="createQuickCategoryBtn"
+              class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+            >
+              + สร้างและเลือกใช้ทันที
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="gameDescriptionInput" class="block text-xs font-bold text-slate-700 mb-1.5">
+            รายละเอียดข้อมูลเกมและแพ็กเกจ
+          </label>
+          <textarea
+            id="gameDescriptionInput"
+            rows="3"
+            placeholder="ระบุรายละเอียดการเติม แพ็กเกจที่รองรับ หรือข้อมูลอัปเดตสำคัญ..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
+          ></textarea>
+        </div>
+
+        <div id="addGameError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            id="cancelAddGameBtn"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+          >
+            ยกเลิก
+          </button>
+          <button
+            type="submit"
+            id="submitAddGameBtn"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white text-sm font-bold shadow-md transition cursor-pointer"
+          >
+            บันทึกเกมใหม่
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- โมดอล 2: จัดการหมวดหมู่ทั้งหมด -->
+  <div id="categoryManagerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-white shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#240B59] via-[#3B1488] to-[#5B21B6] px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.16em] text-purple-200 uppercase">CATEGORY MANAGER</p>
+          <h3 class="text-lg font-extrabold">จัดการหมวดหมู่ทั้งหมด</h3>
+        </div>
+        <button
+          type="button"
+          id="closeCategoryManagerBtn"
+          aria-label="ปิดหน้าต่างจัดการหมวดหมู่"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <form id="addCategoryForm" class="rounded-2xl bg-purple-50/80 border border-purple-100 p-4 space-y-3">
+          <div class="text-xs font-extrabold text-violet-900">สร้างหมวดหมู่ใหม่</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input
+              type="text"
+              id="newCategoryNameInput"
+              placeholder="ชื่อหมวดหมู่ เช่น เติมไว UID"
+              class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            />
+            <select
+              id="newCategoryColorSelect"
+              aria-label="เลือกสีป้ายหมวดหมู่"
+              class="px-3 py-2 rounded-xl bg-white border border-purple-200 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+            >
+              <option value="rose">สีชมพูโรส</option>
+              <option value="violet">สีม่วงไวโอเล็ต</option>
+              <option value="emerald">สีเขียวมรกต</option>
+              <option value="amber">สีส้มอำพัน</option>
+              <option value="cyan">สีฟ้าไซแอน</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-end">
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              + เพิ่มหมวดหมู่
+            </button>
+          </div>
+        </form>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700">รายการหมวดหมู่ในระบบ</span>
+            <button
+              type="button"
+              id="resetDefaultDataBtn"
+              class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline underline-offset-2 cursor-pointer"
+            >
+              รีเซ็ตข้อมูลเริ่มต้น
+            </button>
+          </div>
+          <div id="categoryManagerList" class="space-y-2">
+            <!-- เรนเดอร์ด้วย JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอล 3: ดูรายละเอียดเกม + แก้ไขข้อมูลเกม + ลบเกม -->
+  <div id="gameDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="game-card-banner px-6 py-5 text-white">
+        <div class="relative z-10 flex items-start justify-between gap-3">
+          <span id="detailBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-400/30">
+            • อัปเดตสดเมื่อครู่
+          </span>
+          <button
+            type="button"
+            id="closeGameDetailBtn"
+            aria-label="ปิดหน้ารายละเอียดเกม"
+            class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="relative z-10 mt-4 flex items-end justify-between gap-3">
+          <div>
+            <h3 id="detailTitle" class="text-2xl font-black tracking-tight">ชื่อเกม</h3>
+            <p id="detailExactTime" class="text-xs text-purple-200/80 mt-1"></p>
+          </div>
+          <span id="detailCategoryTag" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-black/45 text-white border border-white/15">
+            หมวดหมู่
+          </span>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div id="detailViewMode" class="space-y-4">
+          <div>
+            <div class="text-xs font-extrabold text-violet-700 uppercase tracking-wider mb-1.5">
+              รายละเอียดข้อมูลเกมและการให้บริการ
+            </div>
+            <p id="detailDescription" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+
+        <form id="editGameDetailForm" class="hidden rounded-2xl bg-purple-50/80 border border-purple-200/90 p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-violet-900">แก้ไขข้อมูลเกม</span>
+            <button
+              type="button"
+              id="refreshEditTimestampBtn"
+              class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold transition cursor-pointer"
+            >
+              รีเฟรชเวลาปัจจุบัน
+            </button>
+          </div>
+
+          <div>
+            <label for="editGameNameInput" class="block text-xs font-bold text-slate-700 mb-1">
+              ชื่อเกม <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="editGameNameInput"
+              required
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="editGameCategorySelect" class="block text-xs font-bold text-slate-700 mb-1">
+                หมวดหมู่เกม <span class="text-rose-500">*</span>
+              </label>
+              <select
+                id="editGameCategorySelect"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+              >
+                <!-- เรนเดอร์ด้วย JS -->
+              </select>
+            </div>
+
+            <div>
+              <label for="editGameTimestampPreview" class="block text-xs font-bold text-slate-700 mb-1">
+                เวลาที่จะบันทึก (Real-time)
+              </label>
+              <div
+                id="editGameTimestampPreview"
+                class="w-full px-3 py-2 rounded-xl bg-white/90 border border-purple-200 text-xs font-bold text-[#3B1488] truncate min-h-[38px] flex items-center"
+              >
+                กำลังซิงค์เวลา...
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="editGameDescriptionInput" class="block text-xs font-bold text-slate-700 mb-1">
+              รายละเอียดข้อมูลเกมและการให้บริการ
+            </label>
+            <textarea
+              id="editGameDescriptionInput"
+              rows="3"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-purple-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500 resize-none"
+            ></textarea>
+          </div>
+
+          <div id="editGameError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              id="cancelEditGameDetailBtn"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer"
+            >
+              ยกเลิก
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] hover:from-[#8B5CF6] hover:to-[#7C3AED] text-white text-xs font-bold shadow-sm transition cursor-pointer"
+            >
+              บันทึกการแก้ไข
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            id="editGameDetailBtn"
+            class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-violet-700 border border-purple-200 text-xs font-bold transition cursor-pointer"
+          >
+            แก้ไขข้อมูล
+          </button>
+          <button
+            type="button"
+            id="detailDeleteBtn"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 transition cursor-pointer"
+          >
+            ลบเกมนี้
+          </button>
+          <button
+            type="button"
+            id="detailCloseActionBtn"
+            class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition cursor-pointer"
+          >
+            ปิดหน้าต่าง
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอล 4: เกี่ยวกับเรา -->
+  <div id="aboutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-purple-100 overflow-hidden my-auto">
+      <div class="bg-gradient-to-r from-[#240B59] via-[#3B1488] to-[#5B21B6] px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold tracking-[0.16em] text-purple-200 uppercase">ABOUT PLATFORM</p>
+          <h3 class="text-xl font-extrabold mt-0.5">เกี่ยวกับ Khlang-Game</h3>
+        </div>
+        <button
+          type="button"
+          id="closeAboutModalBtn"
+          aria-label="ปิดหน้าต่างเกี่ยวกับเรา"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <strong class="text-[#240B59]">Khlang-Game — Future Gaming &amp; Category Hub</strong> เป็นศูนย์รวมข้อมูลเกม หมวดหมู่สินค้า และการอัปเดตแพ็กเกจแบบเรียลไทม์ ทุกคนที่มีลิงก์สามารถเข้ามาเพิ่ม แก้ไข ลบ ค้นหา และกรองข้อมูลได้พร้อมกันโดยไม่ต้องล็อกอิน
+        </p>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-purple-50/90 border border-purple-100 p-3.5">
+            <div id="aboutGamesCount" class="text-2xl font-extrabold text-[#3B1488]">6</div>
+            <div class="text-xs text-slate-600 font-medium mt-0.5">รายการเกมทั้งหมด</div>
+          </div>
+          <div class="rounded-2xl bg-purple-50/90 border border-purple-100 p-3.5">
+            <div id="aboutCategoriesCount" class="text-2xl font-extrabold text-[#3B1488]">1</div>
+            <div class="text-xs text-slate-600 font-medium mt-0.5">หมวดหมู่ที่เปิดใช้งาน</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-slate-800">จุดเด่นของระบบทำงานร่วมกัน</div>
+          <div>• แชร์ลิงก์เดียวให้ทุกคนใช้งานร่วมกันได้ทันทีโดยไม่ต้องสมัครสมาชิกหรือล็อกอิน</div>
+          <div>• เพิ่ม แก้ไข และลบรายการเกมหรือหมวดหมู่พร้อมกันได้โดยข้อมูลไม่ทับซ้อนกัน</div>
+          <div>• แสดงเวลาอัปเดตสดแบบ Real-time และซิงก์ถึงทุกหน้าจอทันที</div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="aboutCopyShareBtn"
+              class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-xs font-bold transition cursor-pointer"
+            >
+              คัดลอกลิงก์แชร์
+            </button>
+            <button
+              type="button"
+              id="aboutManageCategoriesBtn"
+              class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-violet-800 text-xs font-bold transition cursor-pointer"
+            >
+              จัดการหมวดหมู่
+            </button>
+            <button
+              type="button"
+              id="aboutAddGameBtn"
+              class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-violet-800 text-xs font-bold transition cursor-pointer"
+            >
+              + เพิ่มเกมใหม่
+            </button>
+          </div>
+          <button
+            type="button"
+            id="closeAboutActionBtn"
+            class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition cursor-pointer"
+          >
+            เข้าใจแล้ว
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- กล่องข้อความแจ้งเตือน Toast มุมล่างขวา -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#1E0B4B] text-white text-xs sm:text-sm font-semibold shadow-2xl border border-purple-400/30">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+  </div>
+
+  <!-- ระบบเชื่อมต่อ Cloud Real-time Collaboration (Firebase Firestore) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      writeBatch,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const NOW_MS = Date.now();
+    const SEED_CATEGORIES = [
+      {
+        id: 'cat-tr',
+        name: 'บัตร TR',
+        icon: 'ticket',
+        color: 'rose',
+        createdAt: NOW_MS - 6 * 60 * 1000,
+      },
+    ];
+
+    const SEED_GAMES = [
+      {
+        id: 'game-tft',
+        title: 'TFT',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 1 * 60 * 1000,
+        description: 'เติมได้ทุกแพ็ก รองรับการเติมผ่านบัตร TR ทุกเรทแพ็กเกจ ประมวลผลรวดเร็ว พร้อมอัปเดตข้อมูลแพ็กเกจใหม่ล่าสุดสำหรับผู้เล่นทุกสาย',
+        featuredOrder: 1,
+        isNew: true,
+      },
+      {
+        id: 'game-sample-2',
+        title: 'เกมตัวอย่าง 2',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 3 * 60 * 1000,
+        description: 'รองรับทุกแพ็กเกจ สามารถใช้งานร่วมกับบัตร TR ได้อย่างครบถ้วน เหมาะสำหรับผู้เล่นที่ต้องการเลือกแพ็กเกจตามงบประมาณและความคุ้มค่า',
+        featuredOrder: 2,
+        isNew: true,
+      },
+      {
+        id: 'game-sample-3',
+        title: 'เกมตัวอย่าง 3',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 12 * 60 * 1000,
+        description: 'มีแพ็กเกจให้เลือกหลากหลาย ครอบคลุมทั้งแพ็กเริ่มต้น แพ็กกิจกรรมพิเศษ และแพ็กคุ้มค่าสำหรับสายสะสม ตรวจสอบรายละเอียดได้ทันที',
+        featuredOrder: 3,
+        isNew: false,
+      },
+      {
+        id: 'game-sample-4',
+        title: 'เกมตัวอย่าง 4',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 28 * 60 * 1000,
+        description: 'อัปเดตตารางแพ็กเกจและเรทราคาล่าสุด รองรับการเติมผ่านบัตร TR พร้อมคำแนะนำขั้นตอนการทำรายการที่เข้าใจง่าย',
+        featuredOrder: 4,
+        isNew: false,
+      },
+      {
+        id: 'game-sample-5',
+        title: 'เกมตัวอย่าง 5',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 55 * 60 * 1000,
+        description: 'รวมข้อมูลแพ็กเกจยอดนิยมและโปรโมชันประจำซีซัน รองรับการใช้งานร่วมกับบัตร TR สำหรับผู้เล่นทุกสาย',
+        featuredOrder: 5,
+        isNew: false,
+      },
+      {
+        id: 'game-sample-6',
+        title: 'เกมตัวอย่าง 6',
+        categoryId: 'cat-tr',
+        updatedAt: NOW_MS - 2 * 60 * 60 * 1000,
+        description: 'ระบบข้อมูลเกมและแพ็กเกจเติมเงินที่จัดหมวดหมู่อย่างชัดเจน รองรับบัตร TR เพื่อความสะดวกในการตรวจสอบก่อนเติม',
+        featuredOrder: 6,
+        isNew: false,
+      },
+    ];
+
+    window.__KHLANG_SEED__ = {
+      categories: SEED_CATEGORIES,
+      games: SEED_GAMES,
+    };
+
+    window.__KHLANG_CLOUD_SYNC__ = (function createFirestoreCollabEngine() {
+      let db = null;
+      let auth = null;
+      let user = null;
+      let appId = 'khlang-game-hub';
+      let isConnected = false;
+      let unsubCategories = null;
+      let unsubGames = null;
+      let latestCategories = [];
+      let latestGames = [];
+      let callbacks = {
+        onCategoriesUpdate: () => {},
+        onGamesUpdate: () => {},
+        onConnectionChange: () => {},
+      };
+
+      function getCategoriesCol() {
+        return collection(db, 'artifacts', appId, 'public', 'data', 'khlang_categories');
+      }
+
+      function getGamesCol() {
+        return collection(db, 'artifacts', appId, 'public', 'data', 'khlang_games');
+      }
+
+      function getMetaInitDoc() {
+        return doc(db, 'artifacts', appId, 'public', 'data', 'khlang_meta', 'init');
+      }
+
+      async function seedInitialDataIfNeeded() {
+        if (!user || !db) return;
+        const metaRef = getMetaInitDoc();
+        const metaSnap = await getDoc(metaRef);
+        if (metaSnap.exists() && metaSnap.data()?.seeded === true) {
+          return;
+        }
+
+        const batch = writeBatch(db);
+        for (const cat of SEED_CATEGORIES) {
+          batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_categories', cat.id), {
+            name: cat.name,
+            icon: cat.icon || 'ticket',
+            color: cat.color || 'rose',
+            createdAt: cat.createdAt || Date.now(),
+          });
+        }
+        for (const game of SEED_GAMES) {
+          batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', game.id), {
+            title: game.title,
+            categoryId: game.categoryId,
+            updatedAt: game.updatedAt || Date.now(),
+            description: game.description,
+            featuredOrder: game.featuredOrder ?? 1,
+            isNew: Boolean(game.isNew),
+          });
+        }
+        batch.set(metaRef, {
+          seeded: true,
+          seededAt: Date.now(),
+        });
+        await batch.commit();
+      }
+
+      function subscribeRealtimeCollections() {
+        if (!user || !db) return;
+
+        if (unsubCategories) unsubCategories();
+        if (unsubGames) unsubGames();
+
+        unsubCategories = onSnapshot(
+          getCategoriesCol(),
+          (snapshot) => {
+            const list = snapshot.docs.map((docSnap) => {
+              const d = docSnap.data() || {};
+              return {
+                id: docSnap.id,
+                name: String(d.name || 'หมวดหมู่'),
+                icon: d.icon || 'ticket',
+                color: d.color || 'rose',
+                createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0,
+              };
+            });
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            latestCategories = list;
+            callbacks.onCategoriesUpdate(list);
+          },
+          (error) => {
+            console.error('Firestore categories onSnapshot error:', error);
+          }
+        );
+
+        unsubGames = onSnapshot(
+          getGamesCol(),
+          (snapshot) => {
+            const list = snapshot.docs.map((docSnap) => {
+              const d = docSnap.data() || {};
+              return {
+                id: docSnap.id,
+                title: String(d.title || 'เกมไม่ระบุชื่อ'),
+                categoryId: String(d.categoryId || 'cat-tr'),
+                updatedAt: typeof d.updatedAt === 'number' && Number.isFinite(d.updatedAt) ? d.updatedAt : Date.now(),
+                description: typeof d.description === 'string' ? d.description : '',
+                featuredOrder: typeof d.featuredOrder === 'number' ? d.featuredOrder : 999,
+                isNew: Boolean(d.isNew),
+              };
+            });
+            latestGames = list;
+            callbacks.onGamesUpdate(list);
+          },
+          (error) => {
+            console.error('Firestore games onSnapshot error:', error);
+          }
+        );
+      }
+
+      async function init(userCallbacks) {
+        callbacks = { ...callbacks, ...userCallbacks };
+        callbacks.onConnectionChange('connecting');
+
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+            callbacks.onConnectionChange('offline');
+            return false;
+          }
+
+          const firebaseConfig =
+            typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'khlang-game-hub';
+
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          user = auth.currentUser;
+          if (!user) {
+            callbacks.onConnectionChange('offline');
+            return false;
+          }
+
+          await seedInitialDataIfNeeded();
+          subscribeRealtimeCollections();
+
+          isConnected = true;
+          callbacks.onConnectionChange('live');
+          return true;
+        } catch (err) {
+          console.error('Firebase initialization failed:', err);
+          callbacks.onConnectionChange('offline');
+          return false;
+        }
+      }
+
+      async function saveCategory(catObj) {
+        if (!user || !db || !isConnected) return false;
+        const catRef = doc(db, 'artifacts', appId, 'public', 'data', 'khlang_categories', catObj.id);
+        await setDoc(catRef, {
+          name: catObj.name,
+          icon: catObj.icon || 'ticket',
+          color: catObj.color || 'rose',
+          createdAt: catObj.createdAt || Date.now(),
+        });
+        return true;
+      }
+
+      async function deleteCategoryAndReassign(catId, fallbackCatId) {
+        if (!user || !db || !isConnected) return false;
+        const batch = writeBatch(db);
+        const catRef = doc(db, 'artifacts', appId, 'public', 'data', 'khlang_categories', catId);
+        batch.delete(catRef);
+
+        if (fallbackCatId) {
+          for (const game of latestGames) {
+            if (game.categoryId === catId) {
+              const gRef = doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', game.id);
+              batch.update(gRef, { categoryId: fallbackCatId });
+            }
+          }
+        }
+        await batch.commit();
+        return true;
+      }
+
+      async function saveGame(gameObj) {
+        if (!user || !db || !isConnected) return false;
+        const gameRef = doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', gameObj.id);
+        await setDoc(gameRef, {
+          title: gameObj.title,
+          categoryId: gameObj.categoryId,
+          updatedAt: gameObj.updatedAt || Date.now(),
+          description: gameObj.description,
+          featuredOrder: typeof gameObj.featuredOrder === 'number' ? gameObj.featuredOrder : 1,
+          isNew: Boolean(gameObj.isNew),
+        });
+        return true;
+      }
+
+      async function deleteGame(gameId) {
+        if (!user || !db || !isConnected) return false;
+        const gameRef = doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', gameId);
+        await deleteDoc(gameRef);
+        return true;
+      }
+
+      async function resetToDefaults() {
+        if (!user || !db || !isConnected) return false;
+        const batch = writeBatch(db);
+
+        for (const cat of latestCategories) {
+          batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_categories', cat.id));
+        }
+        for (const game of latestGames) {
+          batch.delete(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', game.id));
+        }
+
+        const freshNow = Date.now();
+        SEED_CATEGORIES.forEach((cat, idx) => {
+          batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_categories', cat.id), {
+            name: cat.name,
+            icon: cat.icon || 'ticket',
+            color: cat.color || 'rose',
+            createdAt: freshNow + idx,
+          });
+        });
+
+        SEED_GAMES.forEach((game, idx) => {
+          batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'khlang_games', game.id), {
+            title: game.title,
+            categoryId: game.categoryId,
+            updatedAt: freshNow - (idx + 1) * 60 * 1000,
+            description: game.description,
+            featuredOrder: game.featuredOrder ?? idx + 1,
+            isNew: Boolean(game.isNew),
+          });
+        });
+
+        batch.set(getMetaInitDoc(), {
+          seeded: true,
+          seededAt: freshNow,
+        });
+
+        await batch.commit();
+        return true;
+      }
+
+      return {
+        init,
+        isLive: () => isConnected,
+        saveCategory,
+        deleteCategoryAndReassign,
+        saveGame,
+        deleteGame,
+        resetToDefaults,
+      };
+    })();
+  </script>
+
+  <script>
+    function getSeedClone() {
+      const seed = window.__KHLANG_SEED__ || { categories: [], games: [] };
+      return {
+        categories: seed.categories.map((c) => ({ ...c })),
+        games: seed.games.map((g) => ({ ...g })),
+      };
+    }
+
+    // สถานะข้อมูลหลัก (ซิงก์ร่วมกันทุกคนผ่าน Firestore) และสถานะการกรองเฉพาะเครื่องผู้เข้าชม
+    const initialSeed = getSeedClone();
+    const state = {
+      categories: initialSeed.categories,
+      games: initialSeed.games,
+      // ตัวกรองเฉพาะผู้ใช้แต่ละคน (ไม่รบกวนมุมมองของคนอื่นที่เปิดลิงก์พร้อมกัน)
+      selectedCategoryId: 'all',
+      searchQuery: '',
+      sortBy: 'featured',
+    };
+
+    let editingCategoryId = null;
+    let activeDetailGameId = null;
+    let isEditingGameDetail = false;
+    let editPreviewTimestampMs = null;
+    let formTimestampMs = Date.now();
+    let activeTopNavKey = 'home';
+    let toastTimer = null;
+    let saturnPulseTimeout = null;
+    let sectionPulseTimeout = null;
+    let liveTickerStarted = false;
+    let hasReceivedInitialSnapshot = false;
+
+    function updateConnectionUI(status) {
+      const badge = document.getElementById('realtimeStatusBadge');
+      const dot = document.getElementById('realtimeDot');
+      const label = document.getElementById('realtimeBadgeLabel');
+      const heroMini = document.getElementById('heroSyncMiniStatus');
+
+      if (!badge || !dot || !label) return;
+
+      if (status === 'live') {
+        badge.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100/95 text-emerald-800 border border-emerald-200/90 shadow-2xs transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        label.textContent = 'Real-time Live • ซิงก์สดทุกเครื่อง';
+        badge.title = 'เชื่อมต่อระบบคลาวด์สำเร็จ ทุกคนที่มีลิงก์เห็นข้อมูลอัปเดตพร้อมกันทันที';
+        if (heroMini) {
+          heroMini.innerHTML = `
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Real-time Live • ซิงก์สดทุกเครื่อง</span>
+          `;
+        }
+      } else if (status === 'connecting') {
+        badge.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100/95 text-amber-800 border border-amber-200/90 shadow-2xs transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+        label.textContent = 'กำลังเชื่อมต่อ Live...';
+        badge.title = 'กำลังเชื่อมต่อฐานข้อมูลกลางแบบ Real-time...';
+      } else {
+        badge.className =
+          'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100/95 text-purple-800 border border-purple-200/90 shadow-2xs transition-colors';
+        dot.className = 'w-2 h-2 rounded-full bg-violet-500 animate-pulse';
+        label.textContent = 'Real-time Local Mode';
+        badge.title = 'ทำงานในโหมดชั่วคราวบนหน้าจอนี้';
+      }
+    }
+
+    function copyShareLinkToClipboard() {
+      const shareUrl = window.location.href;
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = shareUrl;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          const headerBtnLabel = document.getElementById('headerCopyShareLabel');
+          if (headerBtnLabel) {
+            headerBtnLabel.textContent = 'คัดลอกลิงก์แล้ว!';
+            setTimeout(() => {
+              headerBtnLabel.textContent = 'คัดลอกลิงก์แชร์';
+            }, 2200);
+          }
+          showToast('คัดลอกลิงก์แชร์แล้ว! ส่งให้ทุกคนเปิดใช้งานพร้อมกันได้ทันที');
+        } else {
+          showToast('กรุณาคัดลอก URL จากแถบที่อยู่ด้านบนเพื่อแชร์ลิงก์');
+        }
+      } catch (err) {
+        console.warn('Copy link error:', err);
+        showToast('กรุณาคัดลอก URL จากแถบที่อยู่ด้านบนเพื่อแชร์ลิงก์');
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getCategoryById(categoryId) {
+      return (
+        state.categories.find((c) => c.id === categoryId) ||
+        state.categories[0] || {
+          id: 'default',
+          name: 'ทั่วไป',
+          icon: 'ticket',
+          color: 'violet',
+        }
+      );
+    }
+
+    function getGameCountByCategory(categoryId) {
+      return state.games.filter((g) => g.categoryId === categoryId).length;
+    }
+
+    function getCategoryColorStyle(color) {
+      const palette = {
+        rose: {
+          iconBg: 'bg-rose-100/90 text-rose-500',
+          countBadge: 'bg-purple-100/90 text-purple-700',
+          pillActive: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-sm',
+          pillIdle: 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100',
+          selectedCard: 'ring-2 ring-violet-500 bg-white shadow-cardHover',
+        },
+        violet: {
+          iconBg: 'bg-violet-100 text-violet-600',
+          countBadge: 'bg-violet-100 text-violet-700',
+          pillActive: 'bg-gradient-to-r from-violet-600 to-purple-700 text-white shadow-sm',
+          pillIdle: 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100',
+          selectedCard: 'ring-2 ring-violet-500 bg-white shadow-cardHover',
+        },
+        emerald: {
+          iconBg: 'bg-emerald-100 text-emerald-600',
+          countBadge: 'bg-emerald-100 text-emerald-700',
+          pillActive: 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-sm',
+          pillIdle: 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100',
+          selectedCard: 'ring-2 ring-emerald-500 bg-white shadow-cardHover',
+        },
+        amber: {
+          iconBg: 'bg-amber-100 text-amber-600',
+          countBadge: 'bg-amber-100 text-amber-700',
+          pillActive: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-sm',
+          pillIdle: 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100',
+          selectedCard: 'ring-2 ring-amber-500 bg-white shadow-cardHover',
+        },
+        cyan: {
+          iconBg: 'bg-cyan-100 text-cyan-600',
+          countBadge: 'bg-cyan-100 text-cyan-700',
+          pillActive: 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm',
+          pillIdle: 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100',
+          selectedCard: 'ring-2 ring-cyan-500 bg-white shadow-cardHover',
+        },
+      };
+      return palette[color] || palette.rose;
+    }
+
+    function getCategoryIconSVG(icon, classes = 'w-4 h-4') {
+      if (icon === 'bolt') {
+        return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke-linejoin="round" /></svg>`;
+      }
+      if (icon === 'sparkles') {
+        return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12.3 18.4l-1.9-5.8L4.6 10.7l5.8-1.9L12 3z" stroke-linejoin="round" /></svg>`;
+      }
+      return `<svg class="${classes}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V9z" stroke-linejoin="round" /><line x1="9" y1="7" x2="9" y2="17" stroke-dasharray="2 2" /></svg>`;
+    }
+
+    function formatRelativeTimeTH(timestampMs) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - timestampMs) / 1000));
+      if (diffSec < 10) return 'อัปเดตสดเมื่อครู่';
+      if (diffSec < 60) return `อัปเดต ${diffSec} วิ. ที่แล้ว`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `อัปเดต ${diffMin} นาทีที่แล้ว`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `อัปเดต ${diffHour} ชม. ที่แล้ว`;
+      const diffDay = Math.floor(diffHour / 24);
+      return `อัปเดต ${diffDay} วันที่แล้ว`;
+    }
+
+    function formatExactDateTimeTH(timestampMs) {
+      const d = new Date(timestampMs);
+      const pad = (n) => String(n).padStart(2, '0');
+      const day = pad(d.getDate());
+      const month = pad(d.getMonth() + 1);
+      const year = d.getFullYear() + 543;
+      const hours = pad(d.getHours());
+      const minutes = pad(d.getMinutes());
+      const seconds = pad(d.getSeconds());
+      return `${day}/${month}/${year} เวลา ${hours}:${minutes}:${seconds} น.`;
+    }
+
+    function showToast(message) {
+      try {
+        const toast = document.getElementById('toastNotification');
+        const msgEl = document.getElementById('toastMessage');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      } catch (err) {
+        console.error('showToast error:', err);
+      }
+    }
+
+    function setActiveTopNav(navKey) {
+      activeTopNavKey = navKey;
+      const pills = document.querySelectorAll('.nav-pill');
+      pills.forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav') === navKey;
+        if (isCurrent) {
+          btn.classList.add('bg-gradient-to-r', 'from-[#7C3AED]', 'to-[#6D28D9]', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.remove('text-[#3D3456]', 'hover:text-[#171126]', 'hover:bg-white/70', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-[#7C3AED]', 'to-[#6D28D9]', 'text-white', 'font-bold', 'shadow-sm');
+          btn.classList.add('text-[#3D3456]', 'hover:text-[#171126]', 'hover:bg-white/70', 'font-semibold');
+        }
+      });
+    }
+
+    function pulseSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      el.classList.remove('section-pulse');
+      void el.offsetWidth;
+      el.classList.add('section-pulse');
+      clearTimeout(sectionPulseTimeout);
+      sectionPulseTimeout = setTimeout(() => {
+        el.classList.remove('section-pulse');
+      }, 1200);
+    }
+
+    function handleTopNavClick(navKey) {
+      setActiveTopNav(navKey);
+      if (navKey === 'home') {
+        state.selectedCategoryId = 'all';
+        state.searchQuery = '';
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        if (searchInput) searchInput.value = '';
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('flex');
+        }
+        renderAll();
+        const filterContainer = document.getElementById('filterPillsContainer') || document.getElementById('updatesSection');
+        if (filterContainer) {
+          filterContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        pulseSection('updatesSection');
+        showToast('หน้าแรก — แสดงรายการเกมทั้งหมด');
+      } else if (navKey === 'categories') {
+        const catSection = document.getElementById('categoriesSection');
+        if (catSection) {
+          catSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          pulseSection('categoriesSection');
+        }
+        showToast(`หมวดหมู่เกมทั้งหมด (${state.categories.length} หมวดหมู่)`);
+      } else if (navKey === 'updates') {
+        state.sortBy = 'newest-time';
+        const sortSelect = document.getElementById('sortSelect');
+        if (sortSelect) sortSelect.value = 'newest-time';
+        renderGames();
+        const updSection = document.getElementById('updatesSection');
+        if (updSection) {
+          updSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          pulseSection('updatesSection');
+        }
+        showToast('แสดงรายการอัปเดตเกมเรียงตามเวลาล่าสุด');
+      } else if (navKey === 'about') {
+        openAboutModal();
+      }
+    }
+
+    function syncFormTimestampNow() {
+      formTimestampMs = Date.now();
+      const hiddenInput = document.getElementById('gameUpdatedAtInput');
+      if (hiddenInput) hiddenInput.value = String(formTimestampMs);
+      updateFormLiveClockDisplay();
+    }
+
+    function updateFormLiveClockDisplay() {
+      const clockTextEl = document.getElementById('formLiveClockText');
+      if (!clockTextEl) return;
+      const nowMs = Date.now();
+      formTimestampMs = nowMs;
+      const hiddenInput = document.getElementById('gameUpdatedAtInput');
+      if (hiddenInput) hiddenInput.value = String(nowMs);
+      clockTextEl.textContent = formatExactDateTimeTH(nowMs);
+    }
+
+    function renderStats() {
+      try {
+        const totalGames = state.games.length;
+        const totalCategories = state.categories.length;
+
+        const gamesEl = document.getElementById('statGamesCount');
+        const catsEl = document.getElementById('statCategoriesCount');
+        const heroCatBtnEl = document.getElementById('heroCategoryBtnText');
+
+        if (gamesEl) gamesEl.textContent = String(totalGames);
+        if (catsEl) catsEl.textContent = String(totalCategories);
+        if (heroCatBtnEl) heroCatBtnEl.textContent = `ดูหมวดหมู่เกม (${totalCategories})`;
+        updateAboutModalStats();
+      } catch (err) {
+        console.error('renderStats error:', err);
+      }
+    }
+
+    function updateAboutModalStats() {
+      const aboutGamesEl = document.getElementById('aboutGamesCount');
+      const aboutCatsEl = document.getElementById('aboutCategoriesCount');
+      if (aboutGamesEl) aboutGamesEl.textContent = String(state.games.length);
+      if (aboutCatsEl) aboutCatsEl.textContent = String(state.categories.length);
+    }
+
+    function renderAll() {
+      try {
+        // ตรวจสอบว่าหมวดหมู่ที่กรองอยู่ยังคงมีอยู่จริงหรือไม่
+        if (
+          state.selectedCategoryId !== 'all' &&
+          !state.categories.some((c) => c.id === state.selectedCategoryId)
+        ) {
+          state.selectedCategoryId = 'all';
+        }
+
+        renderStats();
+        renderCategories();
+        renderFilterPills();
+        renderGames();
+        renderCategoryManagerList();
+
+        // อัปเดตตัวเลือกหมวดหมู่ในโมดอลหากเปิดอยู่
+        const addGameModal = document.getElementById('addGameModal');
+        if (addGameModal && !addGameModal.classList.contains('hidden')) {
+          const currentSelected = document.getElementById('gameCategorySelect')?.value;
+          populateCategorySelects(currentSelected);
+        }
+
+        if (activeDetailGameId) {
+          const stillExists = state.games.some((g) => g.id === activeDetailGameId);
+          if (!stillExists) {
+            closeGameDetailModal();
+          } else {
+            if (!isEditingGameDetail) {
+              openGameDetailModal(activeDetailGameId, false);
+            } else {
+              updateDetailModalLiveClock();
+            }
+          }
+        }
+      } catch (err) {
+        console.error('renderAll error:', err);
+      }
+    }
+
+    function renderCategories() {
+      try {
+        const grid = document.getElementById('categoriesGrid');
+        if (!grid) return;
+
+        if (state.categories.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl bg-white/80 border border-purple-100 p-6 text-center text-sm text-slate-500">
+              ยังไม่มีหมวดหมู่ในระบบ กดปุ่ม "+ เพิ่มหมวดหมู่" เพื่อสร้างหมวดหมู่แรก
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = state.categories
+          .map((cat) => {
+            const count = getGameCountByCategory(cat.id);
+            const style = getCategoryColorStyle(cat.color);
+            const isSelected = state.selectedCategoryId === cat.id;
+
+            return `
+              <button
+                type="button"
+                data-category-card="${escapeHTML(cat.id)}"
+                class="text-left rounded-[20px] bg-white/95 hover:bg-white p-4 sm:p-5 shadow-card hover:shadow-cardHover border border-white/80 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${isSelected ? style.selectedCard : ''}"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="w-9 h-9 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0">
+                    ${getCategoryIconSVG(cat.icon, 'w-4 h-4')}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold ${style.countBadge}">
+                    ${count} เกม
+                  </span>
+                </div>
+
+                <div class="mt-4">
+                  <div class="text-base font-extrabold text-[#171126] truncate">${escapeHTML(cat.name)}</div>
+                  <div class="text-xs text-slate-400 mt-0.5">คลิกเพื่อกรองเกม</div>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        grid.querySelectorAll('[data-category-card]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const catId = btn.getAttribute('data-category-card');
+            toggleCategoryFilter(catId);
+          });
+        });
+      } catch (err) {
+        console.error('renderCategories error:', err);
+      }
+    }
+
+    function renderFilterPills() {
+      try {
+        const container = document.getElementById('filterPillsContainer');
+        if (!container) return;
+
+        const allCount = state.games.length;
+        const isAllActive = state.selectedCategoryId === 'all';
+
+        const allPillHTML = `
+          <button
+            type="button"
+            data-filter-pill="all"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+              isAllActive
+                ? 'bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-sm'
+                : 'bg-white/90 hover:bg-white text-slate-700 border border-purple-100'
+            }"
+          >
+            <span>✦</span>
+            <span>ทั้งหมด</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[11px] font-extrabold ${
+              isAllActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-violet-700'
+            }">${allCount}</span>
+          </button>
+        `;
+
+        const catPillsHTML = state.categories
+          .map((cat) => {
+            const count = getGameCountByCategory(cat.id);
+            const active = state.selectedCategoryId === cat.id;
+            const style = getCategoryColorStyle(cat.color);
+
+            return `
+              <button
+                type="button"
+                data-filter-pill="${escapeHTML(cat.id)}"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  active ? style.pillActive : style.pillIdle
+                }"
+              >
+                <span class="${active ? 'text-white' : 'text-rose-500'}">${getCategoryIconSVG(cat.icon, 'w-3.5 h-3.5')}</span>
+                <span>${escapeHTML(cat.name)}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[11px] font-extrabold ${
+                  active ? 'bg-white/20 text-white' : 'bg-purple-100/90 text-violet-700'
+                }">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        container.innerHTML = allPillHTML + catPillsHTML;
+
+        container.querySelectorAll('[data-filter-pill]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pillId = btn.getAttribute('data-filter-pill');
+            state.selectedCategoryId = pillId;
+            renderAll();
+          });
+        });
+      } catch (err) {
+        console.error('renderFilterPills error:', err);
+      }
+    }
+
+    function getFilteredAndSortedGames() {
+      const query = state.searchQuery.trim().toLowerCase();
+      const selectedCat = state.selectedCategoryId;
+
+      const filtered = state.games.filter((game) => {
+        const matchesCat = selectedCat === 'all' || game.categoryId === selectedCat;
+        const category = getCategoryById(game.categoryId);
+        const matchesQuery =
+          !query ||
+          game.title.toLowerCase().includes(query) ||
+          game.description.toLowerCase().includes(query) ||
+          category.name.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const sorted = [...filtered];
+      if (state.sortBy === 'newest-time') {
+        sorted.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      } else if (state.sortBy === 'name-asc') {
+        sorted.sort((a, b) => a.title.localeCompare(b.title, 'th'));
+      } else if (state.sortBy === 'badge-new') {
+        sorted.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)) || (b.updatedAt || 0) - (a.updatedAt || 0));
+      } else {
+        sorted.sort((a, b) => (a.featuredOrder ?? 999) - (b.featuredOrder ?? 999) || (b.updatedAt || 0) - (a.updatedAt || 0));
+      }
+
+      return sorted;
+    }
+
+    function renderGames() {
+      try {
+        const grid = document.getElementById('gamesGrid');
+        const emptyBox = document.getElementById('emptyStateBox');
+        const banner = document.getElementById('activeFilterBanner');
+        const bannerText = document.getElementById('activeFilterText');
+        if (!grid || !emptyBox) return;
+
+        const games = getFilteredAndSortedGames();
+        const hasFilter = state.selectedCategoryId !== 'all' || state.searchQuery.trim() !== '';
+
+        if (banner && bannerText) {
+          if (hasFilter) {
+            const parts = [`กำลังแสดงผล ${games.length} รายการ`];
+            if (state.selectedCategoryId !== 'all') {
+              const cat = getCategoryById(state.selectedCategoryId);
+              parts.push(`จากหมวดหมู่: "${cat.name}"`);
+            }
+            if (state.searchQuery.trim()) {
+              parts.push(`คำค้นหา: "${state.searchQuery.trim()}"`);
+            }
+            bannerText.textContent = parts.join(' ');
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+          } else {
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+          }
+        }
+
+        if (games.length === 0) {
+          grid.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          return;
+        }
+
+        emptyBox.classList.add('hidden');
+
+        grid.innerHTML = games
+          .map((game) => {
+            const category = getCategoryById(game.categoryId);
+            const relTime = formatRelativeTimeTH(game.updatedAt);
+
+            return `
+              <article
+                data-game-card="${escapeHTML(game.id)}"
+                class="group rounded-[22px] bg-white/95 hover:bg-white shadow-card hover:shadow-cardHover border border-white/80 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 cursor-pointer"
+              >
+                <div class="game-card-banner p-5 text-white min-h-[168px] flex flex-col justify-between">
+                  <svg class="pointer-events-none absolute -right-4 top-5 w-28 h-28 opacity-25" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="66" cy="56" r="44" stroke="#C4B5FD" stroke-width="1.2" stroke-dasharray="3 4" />
+                    <polygon points="66,22 94,38 94,70 66,86 38,70 38,38" fill="#8B5CF6" fill-opacity="0.35" stroke="#DDD6FE" stroke-opacity="0.4" />
+                  </svg>
+
+                  <div class="relative z-10 flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-[#142929]/85 text-emerald-300 border border-emerald-400/25">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                      <span>${escapeHTML(relTime)}</span>
+                    </span>
+                  </div>
+
+                  <div class="relative z-10 mt-4 space-y-2.5">
+                    <h3 class="text-xl sm:text-[22px] font-black tracking-tight leading-snug line-clamp-1">
+                      ${escapeHTML(game.title)}
+                    </h3>
+                    <div>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/45 text-white border border-white/15">
+                        <span class="text-rose-400">${getCategoryIconSVG(category.icon, 'w-3 h-3')}</span>
+                        <span>${escapeHTML(category.name)}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="relative z-10 mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[9px] font-bold tracking-[0.14em] text-purple-200/60 uppercase">
+                    <span>CYBER GAMING HUB</span>
+                    <span class="text-purple-100/80 normal-case tracking-normal text-[10px] font-semibold">${escapeHTML(category.name)}</span>
+                  </div>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div>
+                    <h4 class="text-base font-extrabold text-[#171126] group-hover:text-violet-700 transition-colors line-clamp-1">
+                      ${escapeHTML(game.title)}
+                    </h4>
+                    <p class="text-xs sm:text-[13px] text-slate-500 mt-1.5 leading-relaxed line-clamp-2">
+                      ${escapeHTML(game.description)}
+                    </p>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#5B21B6] group-hover:text-violet-700">
+                    <span>ดูรายละเอียด</span>
+                    <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        grid.querySelectorAll('[data-game-card]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const gameId = card.getAttribute('data-game-card');
+            openGameDetailModal(gameId);
+          });
+        });
+      } catch (err) {
+        console.error('renderGames error:', err);
+      }
+    }
+
+    function toggleCategoryFilter(categoryId) {
+      if (state.selectedCategoryId === categoryId) {
+        state.selectedCategoryId = 'all';
+      } else {
+        state.selectedCategoryId = categoryId;
+      }
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state.selectedCategoryId = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const sortSelect = document.getElementById('sortSelect');
+      if (searchInput) searchInput.value = '';
+      if (clearBtn) {
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('flex');
+      }
+      if (sortSelect) sortSelect.value = 'featured';
+      renderAll();
+    }
+
+    function populateCategorySelects(preferredCategoryId = null) {
+      const addSelect = document.getElementById('gameCategorySelect');
+      const editSelect = document.getElementById('editGameCategorySelect');
+      const delBtn = document.getElementById('deleteSelectedCategoryBtn');
+
+      if (!state.categories.length) {
+        const emptyOpt = '<option value="">ไม่มีหมวดหมู่</option>';
+        if (addSelect) addSelect.innerHTML = emptyOpt;
+        if (editSelect) editSelect.innerHTML = emptyOpt;
+        if (delBtn) delBtn.disabled = true;
+        return;
+      }
+
+      const optionsHTML = state.categories
+        .map((c) => `<option value="${escapeHTML(c.id)}">${escapeHTML(c.name)} (${getGameCountByCategory(c.id)} เกม)</option>`)
+        .join('');
+
+      if (addSelect) {
+        addSelect.innerHTML = optionsHTML;
+        const targetAdd =
+          preferredCategoryId && state.categories.some((c) => c.id === preferredCategoryId)
+            ? preferredCategoryId
+            : state.selectedCategoryId !== 'all' && state.categories.some((c) => c.id === state.selectedCategoryId)
+            ? state.selectedCategoryId
+            : state.categories[0].id;
+        addSelect.value = targetAdd;
+      }
+
+      if (editSelect) {
+        editSelect.innerHTML = optionsHTML;
+        if (preferredCategoryId && state.categories.some((c) => c.id === preferredCategoryId)) {
+          editSelect.value = preferredCategoryId;
+        }
+      }
+
+      if (delBtn) {
+        delBtn.disabled = state.categories.length <= 1;
+      }
+    }
+
+    function toggleQuickCategoryPanel(forceOpen = null) {
+      const panel = document.getElementById('quickCategoryPanel');
+      if (!panel) return;
+      const shouldOpen = forceOpen !== null ? forceOpen : panel.classList.contains('hidden');
+      if (shouldOpen) {
+        panel.classList.remove('hidden');
+        setTimeout(() => document.getElementById('quickCategoryNameInput')?.focus(), 40);
+      } else {
+        panel.classList.add('hidden');
+        const nameInput = document.getElementById('quickCategoryNameInput');
+        if (nameInput) nameInput.value = '';
+      }
+    }
+
+    async function createCategoryRecord(rawName, colorValue) {
+      const cleanName = String(rawName || '').trim();
+      if (!cleanName) return { error: 'กรุณากรอกชื่อหมวดหมู่' };
+
+      const duplicate = state.categories.some((c) => c.name.toLowerCase() === cleanName.toLowerCase());
+      if (duplicate) return { error: `มีหมวดหมู่ "${cleanName}" อยู่ในระบบแล้ว` };
+
+      const now = Date.now();
+      const newCat = {
+        id: `cat-${now}-${Math.floor(Math.random() * 10000)}`,
+        name: cleanName,
+        icon: 'ticket',
+        color: colorValue || 'rose',
+        createdAt: now,
+      };
+
+      const cloud = window.__KHLANG_CLOUD_SYNC__;
+      if (cloud && cloud.isLive()) {
+        try {
+          await cloud.saveCategory(newCat);
+        } catch (err) {
+          console.error('saveCategory Firestore error:', err);
+          return { error: 'ไม่สามารถบันทึกหมวดหมู่ไปยังระบบกลางได้ กรุณาลองใหม่อีกครั้ง' };
+        }
+      } else {
+        state.categories.push(newCat);
+        renderAll();
+      }
+
+      return { category: newCat };
+    }
+
+    async function handleQuickCategoryCreate() {
+      const nameInput = document.getElementById('quickCategoryNameInput');
+      const colorSelect = document.getElementById('quickCategoryColorSelect');
+      const errorBox = document.getElementById('addGameError');
+
+      const result = await createCategoryRecord(nameInput?.value, colorSelect?.value);
+      if (result.error) {
+        if (errorBox) {
+          errorBox.textContent = result.error;
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add('hidden');
+      if (!state.categories.some((c) => c.id === result.category.id)) {
+        state.categories.push(result.category);
+      }
+      populateCategorySelects(result.category.id);
+      toggleQuickCategoryPanel(false);
+      showToast(`สร้างหมวดหมู่ "${result.category.name}" และซิงก์ทุกคนแล้ว`);
+    }
+
+    async function handleDeleteSelectedCategoryInForm() {
+      const selectEl = document.getElementById('gameCategorySelect');
+      const errorBox = document.getElementById('addGameError');
+      if (!selectEl) return;
+
+      const targetId = selectEl.value;
+      if (state.categories.length <= 1) {
+        if (errorBox) {
+          errorBox.textContent = 'ต้องมีหมวดหมู่อย่างน้อย 1 หมวดหมู่ในระบบ';
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const targetCat = state.categories.find((c) => c.id === targetId);
+      if (!targetCat) return;
+
+      const remainingCategories = state.categories.filter((c) => c.id !== targetId);
+      const fallbackCatId = remainingCategories[0].id;
+
+      const cloud = window.__KHLANG_CLOUD_SYNC__;
+      if (cloud && cloud.isLive()) {
+        try {
+          await cloud.deleteCategoryAndReassign(targetId, fallbackCatId);
+        } catch (err) {
+          console.error('deleteCategoryAndReassign error:', err);
+          showToast('เกิดข้อผิดพลาดในการลบหมวดหมู่');
+          return;
+        }
+      } else {
+        state.games = state.games.map((g) => (g.categoryId === targetId ? { ...g, categoryId: fallbackCatId } : g));
+        state.categories = remainingCategories;
+        renderAll();
+      }
+
+      if (state.selectedCategoryId === targetId) {
+        state.selectedCategoryId = 'all';
+      }
+      if (editingCategoryId === targetId) {
+        editingCategoryId = null;
+      }
+
+      populateCategorySelects(fallbackCatId);
+      if (errorBox) errorBox.classList.add('hidden');
+      showToast(`ลบหมวดหมู่ "${targetCat.name}" เรียบร้อยแล้ว`);
+    }
+
+    function openAddGameModal() {
+      const errBox = document.getElementById('addGameError');
+      if (errBox) errBox.classList.add('hidden');
+      const form = document.getElementById('addGameForm');
+      if (form) form.reset();
+      toggleQuickCategoryPanel(false);
+      populateCategorySelects();
+      syncFormTimestampNow();
+
+      const modal = document.getElementById('addGameModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setTimeout(() => document.getElementById('gameNameInput')?.focus(), 50);
+    }
+
+    function closeAddGameModal() {
+      const modal = document.getElementById('addGameModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      toggleQuickCategoryPanel(false);
+    }
+
+    async function handleAddGameSubmit(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('gameNameInput');
+      const catSelect = document.getElementById('gameCategorySelect');
+      const descInput = document.getElementById('gameDescriptionInput');
+      const errorBox = document.getElementById('addGameError');
+      const submitBtn = document.getElementById('submitAddGameBtn');
+
+      const title = String(titleInput?.value || '').trim();
+      const categoryId = String(catSelect?.value || state.categories[0]?.id || 'cat-tr');
+      const customDesc = String(descInput?.value || '').trim();
+
+      if (!title) {
+        if (errorBox) {
+          errorBox.textContent = 'กรุณากรอกชื่อเกมให้ครบถ้วน';
+          errorBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add('hidden');
+
+      const category = getCategoryById(categoryId);
+      const updatedAt = Date.now();
+      const description =
+        customDesc ||
+        `รองรับการให้บริการและอัปเดตแพ็กเกจล่าสุดในหมวดหมู่ ${category.name} พร้อมตรวจสอบข้อมูลได้แบบ Real-time`;
+
+      const minOrder = state.games.reduce((min, g) => Math.min(min, g.featuredOrder ?? 1), 1);
+
+      const newGame = {
+        id: `game-${updatedAt}-${Math.floor(Math.random() * 10000)}`,
+        title,
+        categoryId: category.id,
+        updatedAt,
+        description,
+        featuredOrder: minOrder - 1,
+        isNew: true,
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const cloud = window.__KHLANG_CLOUD_SYNC__;
+        if (cloud && cloud.isLive()) {
+          await cloud.saveGame(newGame);
+        } else {
+          state.games.unshift(newGame);
+          renderAll();
+        }
+        closeAddGameModal();
+        showToast(`เพิ่มเกม "${title}" และซิงก์ทุกคนเรียบร้อยแล้ว`);
+      } catch (err) {
+        console.error('handleAddGameSubmit error:', err);
+        if (errorBox) {
+          errorBox.textContent = 'บันทึกข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+          errorBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function openCategoryManagerModal() {
+      editingCategoryId = null;
+      renderCategoryManagerList();
+      const modal = document.getElementById('categoryManagerModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      setTimeout(() => document.getElementById('newCategoryNameInput')?.focus(), 50);
+    }
+
+    function closeCategoryManagerModal() {
+      editingCategoryId = null;
+      const modal = document.getElementById('categoryManagerModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderCategoryManagerList() {
+      const listEl = document.getElementById('categoryManagerList');
+      if (!listEl) return;
+
+      if (!state.categories.length) {
+        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">ยังไม่มีหมวดหมู่ในระบบ</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.categories
+        .map((cat) => {
+          const count = getGameCountByCategory(cat.id);
+          const style = getCategoryColorStyle(cat.color);
+          const isEditing = editingCategoryId === cat.id;
+
+          if (isEditing) {
+            return `
+              <div data-edit-cat-row="${escapeHTML(cat.id)}" class="p-3.5 rounded-2xl bg-purple-50/90 border border-violet-300 space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input
+                    type="text"
+                    data-edit-cat-name="${escapeHTML(cat.id)}"
+                    value="${escapeHTML(cat.name)}"
+                    placeholder="ชื่อหมวดหมู่"
+                    class="sm:col-span-2 px-3 py-1.5 rounded-xl bg-white border border-purple-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  />
+                  <select
+                    data-edit-cat-color="${escapeHTML(cat.id)}"
+                    class="px-2.5 py-1.5 rounded-xl bg-white border border-purple-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+                  >
+                    <option value="rose" ${cat.color === 'rose' ? 'selected' : ''}>สีชมพูโรส</option>
+                    <option value="violet" ${cat.color === 'violet' ? 'selected' : ''}>สีม่วงไวโอเล็ต</option>
+                    <option value="emerald" ${cat.color === 'emerald' ? 'selected' : ''}>สีเขียวมรกต</option>
+                    <option value="amber" ${cat.color === 'amber' ? 'selected' : ''}>สีส้มอำพัน</option>
+                    <option value="cyan" ${cat.color === 'cyan' ? 'selected' : ''}>สีฟ้าไซแอน</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    data-cancel-edit-cat="${escapeHTML(cat.id)}"
+                    class="px-3 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold transition cursor-pointer"
+                  >
+                    ยกเลิก
+                  </button>
+                  <button
+                    type="button"
+                    data-save-edit-cat="${escapeHTML(cat.id)}"
+                    class="px-3.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    บันทึก
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl ${style.iconBg} flex items-center justify-center shrink-0">
+                  ${getCategoryIconSVG(cat.icon, 'w-4 h-4')}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold text-slate-800 truncate">${escapeHTML(cat.name)}</div>
+                  <div class="text-xs text-slate-500">${count} เกม</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  data-start-edit-cat="${escapeHTML(cat.id)}"
+                  class="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-violet-800 text-xs font-bold transition cursor-pointer"
+                >
+                  แก้ไข
+                </button>
+                <button
+                  type="button"
+                  data-delete-cat="${escapeHTML(cat.id)}"
+                  class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition cursor-pointer"
+                >
+                  ลบ
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-start-edit-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          editingCategoryId = btn.getAttribute('data-start-edit-cat');
+          renderCategoryManagerList();
+        });
+      });
+
+      listEl.querySelectorAll('[data-cancel-edit-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          editingCategoryId = null;
+          renderCategoryManagerList();
+        });
+      });
+
+      listEl.querySelectorAll('[data-save-edit-cat]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const catId = btn.getAttribute('data-save-edit-cat');
+          const nameInput = listEl.querySelector(`[data-edit-cat-name="${catId}"]`);
+          const colorSelect = listEl.querySelector(`[data-edit-cat-color="${catId}"]`);
+          const nextName = String(nameInput?.value || '').trim();
+          const nextColor = colorSelect?.value || 'rose';
+
+          if (!nextName) {
+            showToast('กรุณากรอกชื่อหมวดหมู่ก่อนบันทึก');
+            nameInput?.focus();
+            return;
+          }
+
+          const duplicate = state.categories.some(
+            (c) => c.id !== catId && c.name.toLowerCase() === nextName.toLowerCase()
+          );
+          if (duplicate) {
+            showToast(`มีหมวดหมู่ "${nextName}" อยู่ในระบบแล้ว`);
+            return;
+          }
+
+          const existingCat = state.categories.find((c) => c.id === catId);
+          const updatedCat = {
+            id: catId,
+            name: nextName,
+            icon: existingCat?.icon || 'ticket',
+            color: nextColor,
+            createdAt: existingCat?.createdAt || Date.now(),
+          };
+
+          editingCategoryId = null;
+
+          const cloud = window.__KHLANG_CLOUD_SYNC__;
+          if (cloud && cloud.isLive()) {
+            try {
+              await cloud.saveCategory(updatedCat);
+            } catch (err) {
+              console.error('saveCategory edit error:', err);
+              showToast('ไม่สามารถบันทึกการแก้ไขหมวดหมู่ได้');
+              return;
+            }
+          } else {
+            state.categories = state.categories.map((c) => (c.id === catId ? updatedCat : c));
+            renderAll();
+          }
+
+          if (activeDetailGameId) {
+            openGameDetailModal(activeDetailGameId, isEditingGameDetail);
+          }
+          showToast(`อัปเดตหมวดหมู่ "${nextName}" และซิงก์ทุกคนแล้ว`);
+        });
+      });
+
+      listEl.querySelectorAll('[data-delete-cat]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const catId = btn.getAttribute('data-delete-cat');
+          if (state.categories.length <= 1) {
+            showToast('ต้องมีหมวดหมู่อย่างน้อย 1 หมวดหมู่ในระบบ');
+            return;
+          }
+          const targetCat = state.categories.find((c) => c.id === catId);
+          const remaining = state.categories.filter((c) => c.id !== catId);
+          const fallbackId = remaining[0].id;
+
+          const cloud = window.__KHLANG_CLOUD_SYNC__;
+          if (cloud && cloud.isLive()) {
+            try {
+              await cloud.deleteCategoryAndReassign(catId, fallbackId);
+            } catch (err) {
+              console.error('deleteCategory error:', err);
+              showToast('ไม่สามารถลบหมวดหมู่ได้');
+              return;
+            }
+          } else {
+            state.games = state.games.map((g) => (g.categoryId === catId ? { ...g, categoryId: fallbackId } : g));
+            state.categories = remaining;
+            renderAll();
+          }
+
+          if (state.selectedCategoryId === catId) {
+            state.selectedCategoryId = 'all';
+          }
+          if (editingCategoryId === catId) {
+            editingCategoryId = null;
+          }
+          showToast(`ลบหมวดหมู่ "${targetCat?.name || ''}" เรียบร้อยแล้ว`);
+        });
+      });
+    }
+
+    async function handleAddCategorySubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('newCategoryNameInput');
+      const colorSelect = document.getElementById('newCategoryColorSelect');
+      const result = await createCategoryRecord(nameInput?.value, colorSelect?.value);
+
+      if (result.error) {
+        showToast(result.error);
+        return;
+      }
+
+      if (nameInput) nameInput.value = '';
+      showToast(`เพิ่มหมวดหมู่ "${result.category.name}" และซิงก์ทุกคนแล้ว`);
+    }
+
+    function updateEditTimestampPreview() {
+      const previewEl = document.getElementById('editGameTimestampPreview');
+      if (!previewEl || !editPreviewTimestampMs) return;
+      previewEl.textContent = formatExactDateTimeTH(editPreviewTimestampMs);
+    }
+
+    function setGameDetailEditMode(editing) {
+      isEditingGameDetail = editing;
+      const viewMode = document.getElementById('detailViewMode');
+      const editForm = document.getElementById('editGameDetailForm');
+      const editBtn = document.getElementById('editGameDetailBtn');
+      const errBox = document.getElementById('editGameError');
+
+      if (!activeDetailGameId) return;
+      const game = state.games.find((g) => g.id === activeDetailGameId);
+      if (!game) return;
+
+      if (editing) {
+        populateCategorySelects(game.categoryId);
+        const nameInput = document.getElementById('editGameNameInput');
+        const catSelect = document.getElementById('editGameCategorySelect');
+        const descInput = document.getElementById('editGameDescriptionInput');
+
+        if (nameInput) nameInput.value = game.title;
+        if (catSelect) catSelect.value = game.categoryId;
+        if (descInput) descInput.value = game.description;
+        editPreviewTimestampMs = Date.now();
+        updateEditTimestampPreview();
+        if (errBox) errBox.classList.add('hidden');
+
+        viewMode?.classList.add('hidden');
+        editForm?.classList.remove('hidden');
+        editBtn?.classList.add('hidden');
+        setTimeout(() => nameInput?.focus(), 40);
+      } else {
+        viewMode?.classList.remove('hidden');
+        editForm?.classList.add('hidden');
+        editBtn?.classList.remove('hidden');
+        if (errBox) errBox.classList.add('hidden');
+      }
+    }
+
+    function updateDetailModalLiveClock() {
+      if (!activeDetailGameId) return;
+      const game = state.games.find((g) => g.id === activeDetailGameId);
+      if (!game) return;
+
+      const badgeEl = document.getElementById('detailBadge');
+      const exactTimeEl = document.getElementById('detailExactTime');
+      if (badgeEl) {
+        badgeEl.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>${escapeHTML(formatRelativeTimeTH(game.updatedAt))}</span>
+        `;
+      }
+      if (exactTimeEl) {
+        exactTimeEl.textContent = `อัปเดตเมื่อ: ${formatExactDateTimeTH(game.updatedAt)}`;
+      }
+    }
+
+    function openGameDetailModal(gameId, keepEditing = false) {
+      const game = state.games.find((g) => g.id === gameId);
+      if (!game) return;
+
+      activeDetailGameId = game.id;
+      const category = getCategoryById(game.categoryId);
+
+      const titleEl = document.getElementById('detailTitle');
+      const catTagEl = document.getElementById('detailCategoryTag');
+      const descEl = document.getElementById('detailDescription');
+
+      if (titleEl) titleEl.textContent = game.title;
+      if (catTagEl) {
+        catTagEl.innerHTML = `
+          <span class="text-rose-400">${getCategoryIconSVG(category.icon, 'w-3.5 h-3.5')}</span>
+          <span>${escapeHTML(category.name)}</span>
+        `;
+      }
+      if (descEl) descEl.textContent = game.description;
+
+      updateDetailModalLiveClock();
+      setGameDetailEditMode(Boolean(keepEditing));
+
+      const modal = document.getElementById('gameDetailModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeGameDetailModal() {
+      activeDetailGameId = null;
+      isEditingGameDetail = false;
+      editPreviewTimestampMs = null;
+      const modal = document.getElementById('gameDetailModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function handleEditGameDetailSubmit(e) {
+      e.preventDefault();
+      if (!activeDetailGameId) return;
+
+      const nameInput = document.getElementById('editGameNameInput');
+      const catSelect = document.getElementById('editGameCategorySelect');
+      const descInput = document.getElementById('editGameDescriptionInput');
+      const errBox = document.getElementById('editGameError');
+
+      const nextTitle = String(nameInput?.value || '').trim();
+      const nextCatId = String(catSelect?.value || state.categories[0]?.id || 'cat-tr');
+      const nextDescRaw = String(descInput?.value || '').trim();
+
+      if (!nextTitle) {
+        if (errBox) {
+          errBox.textContent = 'กรุณากรอกชื่อเกมให้ครบถ้วน';
+          errBox.classList.remove('hidden');
+        }
+        nameInput?.focus();
+        return;
+      }
+
+      if (errBox) errBox.classList.add('hidden');
+
+      const existingGame = state.games.find((g) => g.id === activeDetailGameId);
+      if (!existingGame) return;
+
+      const category = getCategoryById(nextCatId);
+      const savedAt = editPreviewTimestampMs || Date.now();
+      const nextDescription =
+        nextDescRaw ||
+        `รองรับการให้บริการและอัปเดตแพ็กเกจล่าสุดในหมวดหมู่ ${category.name} พร้อมตรวจสอบข้อมูลได้แบบ Real-time`;
+
+      const updatedGame = {
+        ...existingGame,
+        title: nextTitle,
+        categoryId: category.id,
+        description: nextDescription,
+        updatedAt: savedAt,
+      };
+
+      const cloud = window.__KHLANG_CLOUD_SYNC__;
+      if (cloud && cloud.isLive()) {
+        try {
+          await cloud.saveGame(updatedGame);
+        } catch (err) {
+          console.error('saveGame edit error:', err);
+          if (errBox) {
+            errBox.textContent = 'บันทึกการแก้ไขไม่สำเร็จ กรุณาลองใหม่อีกครั้ง';
+            errBox.classList.remove('hidden');
+          }
+          return;
+        }
+      } else {
+        state.games = state.games.map((g) => (g.id === activeDetailGameId ? updatedGame : g));
+        renderAll();
+      }
+
+      openGameDetailModal(activeDetailGameId, false);
+      showToast(`บันทึกการแก้ไข "${nextTitle}" และซิงก์ทุกคนแล้ว`);
+    }
+
+    async function deleteGame(gameId) {
+      const target = state.games.find((g) => g.id === gameId);
+      const cloud = window.__KHLANG_CLOUD_SYNC__;
+      if (cloud && cloud.isLive()) {
+        try {
+          await cloud.deleteGame(gameId);
+        } catch (err) {
+          console.error('deleteGame error:', err);
+          showToast('ไม่สามารถลบรายการเกมได้ กรุณาลองใหม่');
+          return;
+        }
+      } else {
+        state.games = state.games.filter((g) => g.id !== gameId);
+        renderAll();
+      }
+      closeGameDetailModal();
+      showToast(`ลบเกม "${target?.title || ''}" ออกจากระบบแล้ว`);
+    }
+
+    function openAboutModal() {
+      updateAboutModalStats();
+      const modal = document.getElementById('aboutModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeAboutModal() {
+      const modal = document.getElementById('aboutModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (activeTopNavKey === 'about') {
+        setActiveTopNav('home');
+      }
+    }
+
+    function triggerSaturnWave() {
+      const btn = document.getElementById('saturnInteractiveBtn');
+      if (!btn) return;
+      const wave = document.createElement('span');
+      wave.className = 'saturn-click-wave';
+      wave.setAttribute('aria-hidden', 'true');
+      btn.appendChild(wave);
+      setTimeout(() => wave.remove(), 800);
+
+      btn.classList.add('scale-105');
+      clearTimeout(saturnPulseTimeout);
+      saturnPulseTimeout = setTimeout(() => {
+        btn.classList.remove('scale-105');
+      }, 250);
+    }
+
+    function bindAllListeners() {
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-nav') || 'home';
+          handleTopNavClick(key);
+        });
+      });
+
+      document.getElementById('brandLogoLink')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleTopNavClick('home');
+      });
+
+      document.getElementById('headerCopyShareBtn')?.addEventListener('click', copyShareLinkToClipboard);
+      document.getElementById('heroCopyShareBtn')?.addEventListener('click', copyShareLinkToClipboard);
+      document.getElementById('aboutCopyShareBtn')?.addEventListener('click', copyShareLinkToClipboard);
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput?.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        if (state.searchQuery.trim()) {
+          clearSearchBtn?.classList.remove('hidden');
+          clearSearchBtn?.classList.add('flex');
+        } else {
+          clearSearchBtn?.classList.add('hidden');
+          clearSearchBtn?.classList.remove('flex');
+        }
+        renderGames();
+      });
+
+      clearSearchBtn?.addEventListener('click', () => {
+        if (!searchInput) return;
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('flex');
+        renderGames();
+        searchInput.focus();
+      });
+
+      document.getElementById('exploreAllGamesBtn')?.addEventListener('click', () => {
+        state.selectedCategoryId = 'all';
+        setActiveTopNav('updates');
+        renderAll();
+        document.getElementById('updatesSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        pulseSection('updatesSection');
+      });
+
+      document.getElementById('heroViewCategoriesBtn')?.addEventListener('click', () => {
+        setActiveTopNav('categories');
+        document.getElementById('categoriesSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        pulseSection('categoriesSection');
+      });
+
+      document.getElementById('heroQuickInspectBtn')?.addEventListener('click', () => {
+        setActiveTopNav('updates');
+        document.getElementById('updatesSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        pulseSection('updatesSection');
+      });
+
+      document.getElementById('saturnInteractiveBtn')?.addEventListener('click', () => {
+        triggerSaturnWave();
+      });
+
+      document.getElementById('sortSelect')?.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderGames();
+      });
+
+      document.getElementById('resetAllFiltersBtn')?.addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn')?.addEventListener('click', resetAllFilters);
+      document.getElementById('emptyAddGameBtn')?.addEventListener('click', openAddGameModal);
+
+      document.getElementById('openAddGameBtn')?.addEventListener('click', openAddGameModal);
+      document.getElementById('closeAddGameModalBtn')?.addEventListener('click', closeAddGameModal);
+      document.getElementById('cancelAddGameBtn')?.addEventListener('click', closeAddGameModal);
+      document.getElementById('addGameForm')?.addEventListener('submit', handleAddGameSubmit);
+
+      document.getElementById('toggleQuickCategoryBtn')?.addEventListener('click', () => toggleQuickCategoryPanel());
+      document.getElementById('cancelQuickCategoryBtn')?.addEventListener('click', () => toggleQuickCategoryPanel(false));
+      document.getElementById('createQuickCategoryBtn')?.addEventListener('click', handleQuickCategoryCreate);
+      document.getElementById('deleteSelectedCategoryBtn')?.addEventListener('click', handleDeleteSelectedCategoryInForm);
+      document.getElementById('syncFormTimestampBtn')?.addEventListener('click', () => {
+        syncFormTimestampNow();
+        showToast('ซิงค์เวลาปัจจุบันเรียบร้อยแล้ว');
+      });
+
+      document.getElementById('openCategoryManagerBtn')?.addEventListener('click', openCategoryManagerModal);
+      document.getElementById('closeCategoryManagerBtn')?.addEventListener('click', closeCategoryManagerModal);
+      document.getElementById('addCategoryForm')?.addEventListener('submit', handleAddCategorySubmit);
+
+      document.getElementById('resetDefaultDataBtn')?.addEventListener('click', async () => {
+        editingCategoryId = null;
+        const cloud = window.__KHLANG_CLOUD_SYNC__;
+        if (cloud && cloud.isLive()) {
+          try {
+            showToast('กำลังรีเซ็ตข้อมูลเริ่มต้นให้ทุกเครื่อง...');
+            await cloud.resetToDefaults();
+          } catch (err) {
+            console.error('resetToDefaults error:', err);
+            showToast('ไม่สามารถรีเซ็ตข้อมูลเริ่มต้นได้');
+            return;
+          }
+        } else {
+          const fresh = getSeedClone();
+          state.categories = fresh.categories;
+          state.games = fresh.games;
+          renderAll();
+        }
+
+        state.selectedCategoryId = 'all';
+        state.searchQuery = '';
+        state.sortBy = 'featured';
+        const searchEl = document.getElementById('searchInput');
+        const sortEl = document.getElementById('sortSelect');
+        if (searchEl) searchEl.value = '';
+        if (sortEl) sortEl.value = 'featured';
+        renderAll();
+        showToast('รีเซ็ตข้อมูลเริ่มต้นและซิงก์ทุกคนเรียบร้อยแล้ว');
+      });
+
+      document.getElementById('closeGameDetailBtn')?.addEventListener('click', closeGameDetailModal);
+      document.getElementById('detailCloseActionBtn')?.addEventListener('click', closeGameDetailModal);
+      document.getElementById('editGameDetailBtn')?.addEventListener('click', () => setGameDetailEditMode(true));
+      document.getElementById('cancelEditGameDetailBtn')?.addEventListener('click', () => setGameDetailEditMode(false));
+      document.getElementById('refreshEditTimestampBtn')?.addEventListener('click', () => {
+        editPreviewTimestampMs = Date.now();
+        updateEditTimestampPreview();
+        showToast('อัปเดตเวลาปัจจุบันสำหรับบันทึกเรียบร้อยแล้ว');
+      });
+      document.getElementById('editGameDetailForm')?.addEventListener('submit', handleEditGameDetailSubmit);
+      document.getElementById('detailDeleteBtn')?.addEventListener('click', () => {
+        if (activeDetailGameId) deleteGame(activeDetailGameId);
+      });
+
+      document.getElementById('closeAboutModalBtn')?.addEventListener('click', closeAboutModal);
+      document.getElementById('closeAboutActionBtn')?.addEventListener('click', closeAboutModal);
+      document.getElementById('aboutManageCategoriesBtn')?.addEventListener('click', () => {
+        closeAboutModal();
+        openCategoryManagerModal();
+      });
+      document.getElementById('aboutAddGameBtn')?.addEventListener('click', () => {
+        closeAboutModal();
+        openAddGameModal();
+      });
+
+      ['addGameModal', 'categoryManagerModal', 'gameDetailModal', 'aboutModal'].forEach((id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener('click', (e) => {
+          if (e.target === el) {
+            if (id === 'addGameModal') closeAddGameModal();
+            if (id === 'categoryManagerModal') closeCategoryManagerModal();
+            if (id === 'gameDetailModal') closeGameDetailModal();
+            if (id === 'aboutModal') closeAboutModal();
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAddGameModal();
+          closeCategoryManagerModal();
+          closeGameDetailModal();
+          closeAboutModal();
+        }
+      });
+    }
+
+    function startLiveTicker() {
+      if (liveTickerStarted) return;
+      liveTickerStarted = true;
+      setInterval(() => {
+        try {
+          updateFormLiveClockDisplay();
+          renderGames();
+          updateDetailModalLiveClock();
+        } catch (err) {
+          console.error('liveTicker error:', err);
+        }
+      }, 1000);
+    }
+
+    function initApp() {
+      try {
+        bindAllListeners();
+        setActiveTopNav('home');
+        renderAll();
+        updateFormLiveClockDisplay();
+        startLiveTicker();
+
+        window.__KHLANG_CLOUD_SYNC__?.init({
+          onConnectionChange: (status) => {
+            updateConnectionUI(status);
+          },
+          onCategoriesUpdate: (remoteCategories) => {
+            state.categories = remoteCategories;
+            renderAll();
+          },
+          onGamesUpdate: (remoteGames) => {
+            state.games = remoteGames;
+            renderAll();
+            hasReceivedInitialSnapshot = true;
+          },
+        });
+      } catch (err) {
+        console.error('initApp error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
